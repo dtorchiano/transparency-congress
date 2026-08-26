@@ -1,4 +1,10 @@
-# Project: [Working Title TBD] — Congressional Transparency Project
+# Project: Naked Congress
+
+## Domain
+
+nakedcongress.org (already owned by the maintainer). Repo name should be
+`naked-congress` for consistency (lowercase, hyphenated, matching common GitHub
+convention) unless the maintainer prefers otherwise.
 
 ## Mission
 
@@ -29,18 +35,41 @@ here.**
    "distraction," or similar. Where legislation needs a category, use the official
    policy-area/subject terms assigned by Congress.gov — never an invented or
    editorial label.
-2. **Cite official sources only.** Every data point on the site should trace back
-   to an official government source (Congress.gov, GovInfo, Senate.gov, House.gov,
-   the FEC, etc.). No scraping of unofficial third-party aggregators as a source
-   of truth.
-3. **Accuracy over completeness.** If a data source is ambiguous, unconfirmed, or
+2. **Visual neutrality — no red/blue partisan coding, anywhere.** Party
+   affiliation is shown as **text/abbreviation only — "D," "R," "I," "G," or
+   other party abbreviation as applicable — never as a color swatch, colored
+   background, or colored text.** This applies everywhere party appears, not
+   just the representative directory. The full visual system (palette,
+   iconography) is specified in `design-brief.md` — read it before building any
+   UI, not just the representative page.
+3. **Cite official sources only, and show your work to the reader.** Every data
+   point on the site should trace back to an official government source
+   (Congress.gov, GovInfo, Senate.gov, House.gov, the FEC, etc.). No scraping of
+   unofficial third-party aggregators as a source of truth. Beyond just using
+   good sources internally: **every page should show the reader where the data
+   came from, with an actual clickable link to the primary source**, so they can
+   verify it themselves rather than take the site's word for it. This is core to
+   the transparency mission, not an afterthought.
+4. **Accuracy over completeness.** If a data source is ambiguous, unconfirmed, or
    its current format hasn't been verified, say so in code comments and to the
    maintainer rather than guessing or silently filling gaps.
-4. **Accessible, plain-language output.** This is for ordinary citizens, not
+5. **Accessible, plain-language output.** This is for ordinary citizens, not
    policy professionals. Avoid unexplained jargon in the UI.
-5. **Beginner-maintainable code.** The maintainer will need to read and understand
+6. **Mobile-responsive by default.** A large share of visitors will be on a
+   phone. Every page must work cleanly at phone width, not just desktop — this
+   is a requirement, not a stretch goal.
+7. **Beginner-maintainable code.** The maintainer will need to read and understand
    this code. Prefer clarity over cleverness. Comment generously, especially in
    any data-fetching/parsing scripts explaining *why*, not just *what*.
+8. **Privacy-respecting analytics only.** The site should use a cookie-free,
+   privacy-respecting analytics tool (e.g., Plausible, Umami, or GoatCounter —
+   **TO VERIFY BEFORE BUILDING:** confirm current features/self-hosting options
+   for whichever is chosen, don't assume from memory) so the maintainer can see
+   basic usage patterns (which pages get used, roughly how many visitors) to
+   guide future improvements. The site must state explicitly, visibly, in plain
+   language, that it does not use tracking cookies and does not sell or share
+   visitor data with third parties — this should appear somewhere a visitor
+   will actually see it, not just buried in a policy page.
 
 ## Current phase: MVP — two pages only
 
@@ -125,8 +154,15 @@ them prematurely.
 
 ## Page 1: Congressional Session Calendar (landing page, `index.html`)
 
-**Default view:** the **next 4 weeks** from today, showing per day: House in
-session / Senate in session / both / neither (recess) / federal holiday.
+**Format: an actual calendar grid** (day cells laid out by week/month, like a
+real wall calendar), not a list or agenda view. Each day cell should be
+**labeled with text** — "House," "Senate," "Both," "Recess," "Holiday" (or a
+short abbreviation with a legend) — not conveyed by color alone. Color may be
+used *in addition to* the text label for quick scanning, but the text label is
+the source of truth and must be present and readable at a glance, including for
+colorblind users and screen readers.
+
+**Default view:** the **next 4 weeks** from today.
 
 **From the default view, the user can:**
 - Toggle to see the **previous 4 weeks**.
@@ -134,19 +170,34 @@ session / Senate in session / both / neither (recess) / federal holiday.
 - Navigate to a **3-months-back** view.
 
 **Design notes:**
-- Clearly distinguish House-only session days, Senate-only session days, both
-  chambers in session, and full recess — these genuinely differ and conflating
-  them would be inaccurate.
-- Label federal holidays distinctly from ordinary recess days.
-- State the "as of" / last-updated date for the underlying data somewhere visible,
-  since this is a periodically-refreshed static file, not a live feed.
+- Clearly distinguish House-only session, Senate-only session, both chambers in
+  session, full recess, and federal holiday — five genuinely distinct states,
+  each with its own text label.
+- **TO VERIFY BEFORE BUILDING:** check whether the House's official calendar
+  source distinguishes ordinary in-session days from *pro forma* sessions
+  (brief, business-free sessions held specifically to avoid triggering recess-
+  appointment rules). If that distinction exists in the source data, preserve
+  it and label it accurately rather than showing a pro forma day as a normal
+  working session — collapsing the two would be misleading on a site whose
+  whole purpose is accuracy.
+- State the "as of" / last-updated date for the underlying data somewhere
+  visible, since this is a periodically-refreshed static file, not a live feed.
+- Include a visible, clickable link to the primary source (Senate.gov / House.gov
+  schedule pages) so a reader can verify the calendar themselves.
+- Not applicable to non-voting delegates — this page is chamber-schedule data,
+  not member-specific.
 
 ## Page 2: Representative Directory (`representatives.html`)
 
-**Scope:** both chambers — all sitting Senators and Representatives.
+**Scope:** both chambers — all sitting Senators and Representatives — **plus
+non-voting delegates and the resident commissioner** (DC, Puerto Rico, Guam,
+American Samoa, U.S. Virgin Islands, Northern Mariana Islands). Delegates must
+be clearly labeled as non-voting members, not silently mixed in as if they were
+voting Representatives — this is an accuracy requirement, not a display
+preference.
 
-**Browse/filter:** by state at minimum (dropdown or search). Consider also
-allowing filter by chamber (House/Senate).
+**Browse/filter:** by state/territory at minimum (dropdown or search). Consider
+also allowing filter by chamber (House/Senate) and by voting/non-voting status.
 
 **Fields per representative (MVP default set):**
 
@@ -154,15 +205,18 @@ allowing filter by chamber (House/Senate).
 |---|---|
 | Name | Congress.gov API |
 | Photo | TBD — see "Representative photos" above |
-| Party | Congress.gov API |
+| Party | Congress.gov API — **display as text abbreviation only ("D"/"R"/"I"/"G"/other) — never as a color swatch or colored background/text. See core principle #2.** |
 | Chamber | Congress.gov API |
-| State (+ District if House) | Congress.gov API |
+| State/territory (+ District if House) | Congress.gov API |
+| Voting status | Congress.gov API — clearly label non-voting delegates/resident commissioner |
 | Years in office / first elected | Congress.gov API |
 | Official website & DC office contact | Congress.gov API |
 | Committee assignments | Congress.gov API |
 
 Do **not** include social media handles or any engagement/commentary features in
-this phase.
+this phase. Include a visible, clickable link to the source record on
+Congress.gov for each representative, so a reader can verify the data
+themselves.
 
 ## Data refresh process
 

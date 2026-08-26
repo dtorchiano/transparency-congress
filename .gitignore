@@ -1,0 +1,9 @@
+# Local secrets — never commit your real API key.
+.env
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc

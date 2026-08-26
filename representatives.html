@@ -3,55 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Representative Directory</title>
+  <title>Representatives — Naked Congress</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <header class="site-header">
-    <h1>Representative Directory</h1>
-    <nav class="site-nav">
-      <a href="index.html">Calendar</a>
-      <a href="representatives.html" aria-current="page">Representatives</a>
-    </nav>
+    <div class="container masthead-inner">
+      <a class="brand" href="index.html">
+        <span class="flag-mark" role="img" aria-label="Naked Congress mark: an American flag rendered entirely in purple">
+          <span class="flag-canton">
+            <span class="flag-star"></span><span class="flag-star"></span><span class="flag-star"></span><span class="flag-star"></span>
+            <span class="flag-star"></span><span class="flag-star"></span><span class="flag-star"></span><span class="flag-star"></span>
+            <span class="flag-star"></span><span class="flag-star"></span><span class="flag-star"></span><span class="flag-star"></span>
+          </span>
+        </span>
+        <span>
+          <span class="wordmark">Naked Congress</span>
+          <span class="tagline">Nothing hidden. No spin.</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="nav-pill" href="index.html">Session calendar</a>
+        <a class="nav-pill" href="representatives.html" aria-current="page">Representatives</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <p id="data-freshness" class="data-freshness">Loading data status&hellip;</p>
+  <main id="main" class="container page" data-screen-label="Representative directory">
+    <div>
+      <p class="eyebrow">Who represents you</p>
+      <h1 class="page-heading">
+        <span class="lead">Two senators, one House member.</span>
+        <span class="payoff">Here they are.</span>
+      </h1>
+    </div>
 
-    <div class="filter-controls">
-      <div>
+    <form class="filter-panel" id="filter-form">
+      <div class="filter-field">
         <label for="filter-state">State</label>
-        <select id="filter-state">
+        <select class="filter-select" id="filter-state">
           <option value="">All states</option>
         </select>
       </div>
-      <div>
-        <label for="filter-chamber">Chamber</label>
-        <select id="filter-chamber">
-          <option value="">Both chambers</option>
-          <option value="House">House</option>
-          <option value="Senate">Senate</option>
-        </select>
+      <div class="filter-field">
+        <span id="chamber-group-label" style="display:block;font-size:14px;font-weight:700;margin-bottom:7px;">Chamber</span>
+        <div class="pill-group" role="group" aria-labelledby="chamber-group-label">
+          <button type="button" class="pill" data-chamber="" aria-pressed="true">Both chambers</button>
+          <button type="button" class="pill" data-chamber="Senate" aria-pressed="false">Senate</button>
+          <button type="button" class="pill" data-chamber="House" aria-pressed="false">House</button>
+        </div>
       </div>
-      <div>
+      <div class="filter-field" style="flex:1 1 200px;">
         <label for="filter-search">Search by name</label>
-        <input type="search" id="filter-search" placeholder="e.g. Smith">
+        <input class="filter-search" type="search" id="filter-search" placeholder="Start typing a name">
       </div>
-    </div>
+    </form>
 
-    <p id="result-count"></p>
+    <p class="result-line" id="result-line" aria-live="polite"></p>
 
-    <div id="member-container" class="member-grid">
-      <!-- representatives.js fills this in -->
-    </div>
+    <div id="member-container"></div>
+
+    <p class="provenance" id="data-freshness">Loading data status&hellip;</p>
   </main>
 
   <footer class="site-footer">
-    <p>
-      Data sourced from the official Congress.gov API. This is a free,
-      open-source, non-partisan public service — source code licensed
-      <a href="https://www.gnu.org/licenses/agpl-3.0.txt">AGPL-3.0</a>.
-    </p>
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <p class="footer-brand-name">Naked Congress</p>
+        <p class="footer-brand-desc">A free, open-source, non-partisan tool for seeing what Congress is doing — sourced entirely from official government records.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h2>Pages</h2>
+          <a href="index.html">Session calendar</a>
+          <a href="representatives.html">Representatives</a>
+        </div>
+        <div class="footer-col">
+          <h2>Sources</h2>
+          <a href="https://votingdays.house.gov/voting-days.ics">House voting-day calendar</a>
+          <a href="https://www.senate.gov/legislative/">Senate schedule</a>
+          <a href="https://api.congress.gov/">Congress.gov API</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>nakedcongress.org</span>
+      <span>Public domain data &middot; No tracking cookies, no data sold &middot; 2026</span>
+    </div>
   </footer>
 
   <script src="js/representatives.js"></script>
