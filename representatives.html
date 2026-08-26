@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Representative Directory</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Representative Directory</h1>
+    <nav class="site-nav">
+      <a href="index.html">Calendar</a>
+      <a href="representatives.html" aria-current="page">Representatives</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="data-freshness" class="data-freshness">Loading data status&hellip;</p>
+
+    <div class="filter-controls">
+      <div>
+        <label for="filter-state">State</label>
+        <select id="filter-state">
+          <option value="">All states</option>
+        </select>
+      </div>
+      <div>
+        <label for="filter-chamber">Chamber</label>
+        <select id="filter-chamber">
+          <option value="">Both chambers</option>
+          <option value="House">House</option>
+          <option value="Senate">Senate</option>
+        </select>
+      </div>
+      <div>
+        <label for="filter-search">Search by name</label>
+        <input type="search" id="filter-search" placeholder="e.g. Smith">
+      </div>
+    </div>
+
+    <p id="result-count"></p>
+
+    <div id="member-container" class="member-grid">
+      <!-- representatives.js fills this in -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Data sourced from the official Congress.gov API. This is a free,
+      open-source, non-partisan public service — source code licensed
+      <a href="https://www.gnu.org/licenses/agpl-3.0.txt">AGPL-3.0</a>.
+    </p>
+  </footer>
+
+  <script src="js/representatives.js"></script>
+</body>
+</html>

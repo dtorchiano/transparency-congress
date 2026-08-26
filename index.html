@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Congressional Session Calendar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Congressional Session Calendar</h1>
+    <nav class="site-nav">
+      <a href="index.html" aria-current="page">Calendar</a>
+      <a href="representatives.html">Representatives</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="data-freshness" class="data-freshness">Loading data status&hellip;</p>
+
+    <div class="view-controls">
+      <button type="button" id="btn-prev">&larr; Previous</button>
+      <button type="button" id="btn-next">Next &rarr;</button>
+      <button type="button" id="btn-3mo-back">3 Months Back</button>
+      <button type="button" id="btn-3mo-forward">3 Months Forward</button>
+      <button type="button" id="btn-today">Back to Today</button>
+    </div>
+
+    <p id="view-range-label" class="view-range-label"></p>
+
+    <div class="legend" aria-hidden="false">
+      <span><span class="legend-swatch" style="background:var(--color-both)"></span>Both chambers in session</span>
+      <span><span class="legend-swatch" style="background:var(--color-house-only)"></span>House only</span>
+      <span><span class="legend-swatch" style="background:var(--color-senate-only)"></span>Senate only</span>
+      <span><span class="legend-swatch" style="background:var(--color-recess)"></span>Recess (neither)</span>
+      <span><span class="legend-swatch" style="background:var(--color-holiday)"></span>Federal holiday</span>
+    </div>
+
+    <div id="calendar-container">
+      <!-- calendar.js fills this in -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Data sourced from official government calendars (house.gov and senate.gov).
+      This is a free, open-source, non-partisan public service — source code
+      licensed <a href="https://www.gnu.org/licenses/agpl-3.0.txt">AGPL-3.0</a>.
+    </p>
+  </footer>
+
+  <script src="js/calendar.js"></script>
+</body>
+</html>
